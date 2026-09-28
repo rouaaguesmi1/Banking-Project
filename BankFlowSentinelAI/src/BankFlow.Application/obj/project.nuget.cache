@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "8NI29XqYBYU=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Application\\BankFlow.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\rouaa\\.nuget\\packages\\fluentvalidation\\12.1.1\\fluentvalidation.12.1.1.nupkg.sha512"
+  ],
+  "logs": []
+}

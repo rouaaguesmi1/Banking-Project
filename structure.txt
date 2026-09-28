@@ -1,0 +1,74 @@
+# 1. Root folder + solution
+mkdir BankFlowSentinelAI
+cd BankFlowSentinelAI
+dotnet new sln -n BankFlowSentinel
+
+# 2. Layer folders
+mkdir src
+mkdir tests
+
+# 3. Create projects
+dotnet new webapi -n BankFlow.Api -controllers -o src/BankFlow.Api
+dotnet new classlib -n BankFlow.Domain -o src/BankFlow.Domain
+dotnet new classlib -n BankFlow.Application -o src/BankFlow.Application
+dotnet new classlib -n BankFlow.Infrastructure -o src/BankFlow.Infrastructure
+
+dotnet new xunit -n BankFlow.UnitTests -o tests/BankFlow.UnitTests
+dotnet new xunit -n BankFlow.IntegrationTests -o tests/BankFlow.IntegrationTests
+
+# 4. Add all projects to the solution
+dotnet sln add src/BankFlow.Api/BankFlow.Api.csproj
+dotnet sln add src/BankFlow.Domain/BankFlow.Domain.csproj
+dotnet sln add src/BankFlow.Application/BankFlow.Application.csproj
+dotnet sln add src/BankFlow.Infrastructure/BankFlow.Infrastructure.csproj
+dotnet sln add tests/BankFlow.UnitTests/BankFlow.UnitTests.csproj
+dotnet sln add tests/BankFlow.IntegrationTests/BankFlow.IntegrationTests.csproj
+
+# 5. Wire up project references (this IS the architecture)
+dotnet add src/BankFlow.Application reference src/BankFlow.Domain
+dotnet add src/BankFlow.Infrastructure reference src/BankFlow.Application
+dotnet add src/BankFlow.Infrastructure reference src/BankFlow.Domain
+dotnet add src/BankFlow.Api reference src/BankFlow.Application
+dotnet add src/BankFlow.Api reference src/BankFlow.Infrastructure
+
+dotnet add tests/BankFlow.UnitTests reference src/BankFlow.Domain
+dotnet add tests/BankFlow.UnitTests reference src/BankFlow.Application
+dotnet add tests/BankFlow.IntegrationTests reference src/BankFlow.Api
+
+# 6. Remove template placeholder files we don't need
+rm src/BankFlow.Api/WeatherForecast.cs
+rm src/BankFlow.Api/Controllers/WeatherForecastController.cs
+rm src/BankFlow.Domain/Class1.cs
+rm src/BankFlow.Application/Class1.cs
+rm src/BankFlow.Infrastructure/Class1.cs
+
+
+
+
+
+src/BankFlow.Domain/
+├── Common/
+│   ├── Entity.cs
+│   └── DomainException.cs
+├── Customers/
+│   ├── CustomerId.cs
+│   ├── Customer.cs
+│   └── InvalidCustomerDataException.cs
+└── Accounts/
+    ├── AccountId.cs
+    ├── AccountStatus.cs
+    ├── Money.cs
+    ├── Account.cs
+    ├── InvalidMoneyException.cs
+    ├── CurrencyMismatchException.cs
+    ├── InsufficientFundsException.cs
+    ├── AccountNotActiveException.cs
+    └── AccountClosureException.cs
+
+tests/BankFlow.UnitTests/
+└── Domain/
+    ├── Accounts/
+    │   ├── MoneyTests.cs
+    │   └── AccountTests.cs
+    └── Customers/
+        └── CustomerTests.cs

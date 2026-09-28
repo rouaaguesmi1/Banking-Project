@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BankFlow.Api/BankFlow.Api.csproj" />
+    <Project Path="src/BankFlow.Application/BankFlow.Application.csproj" />
+    <Project Path="src/BankFlow.Domain/BankFlow.Domain.csproj" />
+    <Project Path="src/BankFlow.Infrastructure/BankFlow.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BankFlow.IntegrationTests/BankFlow.IntegrationTests.csproj" />
+    <Project Path="tests/BankFlow.UnitTests/BankFlow.UnitTests.csproj" />
+  </Folder>
+</Solution>

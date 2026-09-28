@@ -1,0 +1,6 @@
+{
+  "BankFlow.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Api",
+  "BankFlow.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Application",
+  "BankFlow.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain",
+  "BankFlow.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Infrastructure"
+}

@@ -1,0 +1,15 @@
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\bin\Debug\net10.0\BankFlow.Application.deps.json
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\bin\Debug\net10.0\BankFlow.Application.dll
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\bin\Debug\net10.0\BankFlow.Application.pdb
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\bin\Debug\net10.0\BankFlow.Domain.dll
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\bin\Debug\net10.0\BankFlow.Domain.pdb
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\obj\Debug\net10.0\BankFlow.Application.csproj.AssemblyReference.cache
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\obj\Debug\net10.0\BankFlow.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\obj\Debug\net10.0\BankFlow.Application.AssemblyInfoInputs.cache
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\obj\Debug\net10.0\BankFlow.Application.AssemblyInfo.cs
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\obj\Debug\net10.0\BankFlow.Application.csproj.CoreCompileInputs.cache
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\obj\Debug\net10.0\BankFlow.10910017.Up2Date
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\obj\Debug\net10.0\BankFlow.Application.dll
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\obj\Debug\net10.0\refint\BankFlow.Application.dll
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\obj\Debug\net10.0\BankFlow.Application.pdb
+C:\Users\rouaa\OneDrive\Documents\Banking Project\BankFlowSentinelAI\src\BankFlow.Application\obj\Debug\net10.0\ref\BankFlow.Application.dll
