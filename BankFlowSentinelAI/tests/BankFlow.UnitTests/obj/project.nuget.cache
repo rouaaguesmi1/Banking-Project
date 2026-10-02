@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "wHnR1jf8Xfo=",
+  "dgSpecHash": "CFLReHVwueQ=",
   "success": true,
-  "projectFilePath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\tests\\BankFlow.UnitTests\\BankFlow.UnitTests.csproj",
+  "projectFilePath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\tests\\BankFlow.UnitTests\\BankFlow.UnitTests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\rouaa\\.nuget\\packages\\coverlet.collector\\6.0.4\\coverlet.collector.6.0.4.nupkg.sha512",
     "C:\\Users\\rouaa\\.nuget\\packages\\fluentvalidation\\12.1.1\\fluentvalidation.12.1.1.nupkg.sha512",

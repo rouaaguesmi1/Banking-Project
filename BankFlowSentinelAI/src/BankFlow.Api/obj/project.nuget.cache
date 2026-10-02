@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "p9ykerl5C+k=",
+  "dgSpecHash": "oxmNsm17/Mg=",
   "success": true,
-  "projectFilePath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Api\\BankFlow.Api.csproj",
+  "projectFilePath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Api\\BankFlow.Api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\rouaa\\.nuget\\packages\\azure.core\\1.50.0\\azure.core.1.50.0.nupkg.sha512",
     "C:\\Users\\rouaa\\.nuget\\packages\\azure.identity\\1.17.1\\azure.identity.1.17.1.nupkg.sha512",

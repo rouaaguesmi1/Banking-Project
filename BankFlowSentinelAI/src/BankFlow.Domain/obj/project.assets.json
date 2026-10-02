@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj",
+      "projectUniqueName": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj",
       "projectName": "BankFlow.Domain",
-      "projectPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj",
+      "projectPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj",
       "packagesPath": "C:\\Users\\rouaa\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\obj\\",
+      "outputPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\rouaa\\AppData\\Roaming\\NuGet\\NuGet.Config"

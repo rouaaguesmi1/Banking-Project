@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Infrastructure\\BankFlow.Infrastructure.csproj": {}
+    "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Infrastructure\\BankFlow.Infrastructure.csproj": {}
   },
   "projects": {
-    "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Application\\BankFlow.Application.csproj": {
+    "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Application\\BankFlow.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Application\\BankFlow.Application.csproj",
+        "projectUniqueName": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Application\\BankFlow.Application.csproj",
         "projectName": "BankFlow.Application",
-        "projectPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Application\\BankFlow.Application.csproj",
+        "projectPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Application\\BankFlow.Application.csproj",
         "packagesPath": "C:\\Users\\rouaa\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Application\\obj\\",
+        "outputPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Application\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\rouaa\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -27,8 +27,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj": {
-                "projectPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj"
+              "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj": {
+                "projectPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj"
               }
             }
           }
@@ -349,14 +349,14 @@
         }
       }
     },
-    "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj": {
+    "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj",
         "projectName": "BankFlow.Domain",
-        "projectPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj",
+        "projectPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj",
         "packagesPath": "C:\\Users\\rouaa\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\obj\\",
+        "outputPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\rouaa\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -684,14 +684,14 @@
         }
       }
     },
-    "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Infrastructure\\BankFlow.Infrastructure.csproj": {
+    "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Infrastructure\\BankFlow.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Infrastructure\\BankFlow.Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Infrastructure\\BankFlow.Infrastructure.csproj",
         "projectName": "BankFlow.Infrastructure",
-        "projectPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Infrastructure\\BankFlow.Infrastructure.csproj",
+        "projectPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Infrastructure\\BankFlow.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\rouaa\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\rouaa\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -707,11 +707,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Application\\BankFlow.Application.csproj": {
-                "projectPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Application\\BankFlow.Application.csproj"
+              "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Application\\BankFlow.Application.csproj": {
+                "projectPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Application\\BankFlow.Application.csproj"
               },
-              "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj": {
-                "projectPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj"
+              "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj": {
+                "projectPath": "C:\\Users\\rouaa\\OneDrive\\Documents\\Github\\Banking Project\\Banking Project\\BankFlowSentinelAI\\src\\BankFlow.Domain\\BankFlow.Domain.csproj"
               }
             }
           }
