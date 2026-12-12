@@ -1,0 +1,90 @@
+<section class="band on-green">
+  <div class="pattern"><app-guilloche [seed]="seed()" [detailed]="true" /></div>
+  <div class="inner">
+    <h1>{{ greeting() }}</h1>
+    @if (totals().length) {
+      <dl class="totals">
+        @for (total of totals(); track total.currency) {
+          <div>
+            <dt>{{ total.currency }} balance</dt>
+            <dd>{{ total.amount | money: total.currency }}</dd>
+          </div>
+        }
+      </dl>
+      <a class="button light" routerLink="/send">Send money</a>
+    } @else if (accounts.data()) {
+      <p class="start">Open your first account to start sending and receiving money.</p>
+      <a class="button light" routerLink="/accounts/open">Open an account</a>
+    }
+  </div>
+</section>
+
+<div class="page stack">
+  @if (held.data()?.totalCount; as count) {
+    <div class="notice wait">
+      <p>{{ count === 1 ? 'One payment is' : count + ' payments are' }} under review. The money stays in your account until we finish.</p>
+      <a routerLink="/payments">See payments</a>
+    </div>
+  }
+
+  <div class="columns">
+    <section class="panel" aria-labelledby="accounts-title">
+      <div class="panel-head">
+        <h2 id="accounts-title">Accounts</h2>
+        <a routerLink="/accounts/open">Open an account</a>
+      </div>
+      @if (accounts.error(); as message) {
+        <app-load-error [message]="message" (retry)="accounts.reload()" />
+      } @else if (accounts.data(); as list) {
+        <ul class="accounts">
+          @for (account of list; track account.id) {
+            <li>
+              <a [routerLink]="['/accounts', account.id]">
+                <app-guilloche [seed]="account.accountNumber" />
+                <span class="which">
+                  <strong>{{ account.type }}</strong>
+                  <span class="sub">{{ account.accountNumber | accountNumber }}</span>
+                </span>
+                <span class="balance">
+                  <strong>{{ account.balance | money: account.currency }}</strong>
+                  @if (account.status !== 'Active') { <app-status-tag [status]="account.status" /> }
+                </span>
+              </a>
+            </li>
+          } @empty {
+            <li class="empty">Your accounts will appear here.</li>
+          }
+        </ul>
+      } @else {
+        <p class="loading">Loading accounts…</p>
+      }
+    </section>
+
+    <section class="panel" aria-labelledby="flow-title">
+      @if (cashFlow.error(); as message) {
+        <div class="panel-head"><h2 id="flow-title">Money in and out</h2></div>
+        <app-load-error [message]="message" (retry)="cashFlow.reload()" />
+      } @else if (cashFlow.data(); as months) {
+        <app-cash-flow-chart [months]="months" titleId="flow-title" />
+      } @else {
+        <div class="panel-head"><h2 id="flow-title">Money in and out</h2></div>
+        <p class="loading">Loading…</p>
+      }
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="recent-title">
+    <div class="panel-head"><h2 id="recent-title">Recent activity</h2></div>
+    @if (recent.error(); as message) {
+      <app-load-error [message]="message" (retry)="recent.reload()" />
+    } @else if (recent.data(); as page) {
+      @if (page.items.length) {
+        <app-transaction-table [transactions]="page.items" [showAccount]="true" label="Recent activity" />
+      } @else {
+        <p class="empty">Money you send and receive will appear here.</p>
+      }
+    } @else {
+      <p class="loading">Loading activity…</p>
+    }
+  </section>
+</div>

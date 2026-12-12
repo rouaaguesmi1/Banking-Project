@@ -1,0 +1,68 @@
+<div class="page narrow">
+  <div class="page-head">
+    <div>
+      <h1>Ask about your money</h1>
+      <p>Find a payment, check what you spent, or learn how something works. It can look things up, but it cannot move money.</p>
+    </div>
+  </div>
+
+  <form class="ask" (ngSubmit)="ask(typed)">
+    <label class="visually-hidden" for="question">Your question</label>
+    <input #question id="question" name="question" maxlength="300" autocomplete="off"
+      placeholder="Type a question" [(ngModel)]="typed" />
+    <button type="submit" class="button" [disabled]="busy()">Ask</button>
+  </form>
+  <p class="hint">Each question is answered on its own, so include what you are asking about.</p>
+
+  @if (!exchanges().length) {
+    <section class="examples" aria-labelledby="examples-title">
+      <h2 id="examples-title">Try one of these</h2>
+      <ul>
+        @for (example of examples; track example) {
+          <li><button type="button" (click)="ask(example)">{{ example }}</button></li>
+        }
+      </ul>
+    </section>
+  }
+
+  <div class="answers" aria-live="polite" [attr.aria-busy]="busy()">
+    @for (x of exchanges(); track x.id) {
+      <article class="panel">
+        <h2>{{ x.question }}</h2>
+
+        @if (x.error) {
+          <p class="notice bad">{{ x.error }}</p>
+        } @else if (x.answer; as a) {
+          @if (a.answer) { <p class="answer">{{ a.answer }}</p> }
+
+          @for (r of a.records; track r.label) {
+            <section class="records">
+              <h3>{{ r.label }}</h3>
+              <ul>
+                @for (line of r.lines; track $index) { <li>{{ line }}</li> }
+              </ul>
+            </section>
+          }
+
+          @if (a.articles.length) {
+            <div class="articles">
+              <h3>From our help articles</h3>
+              @for (h of a.articles; track h.section) {
+                <details>
+                  <summary>{{ h.section }}</summary>
+                  <p>{{ h.text }}</p>
+                </details>
+              }
+            </div>
+          }
+
+          @if (a.model) {
+            <p class="hint">The first paragraph was written by AI from these articles and can be wrong. Check the article for details.</p>
+          }
+        } @else {
+          <p class="hint">Looking that up…</p>
+        }
+      </article>
+    }
+  </div>
+</div>

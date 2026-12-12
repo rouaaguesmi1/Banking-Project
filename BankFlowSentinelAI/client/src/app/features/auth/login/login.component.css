@@ -1,0 +1,5 @@
+form { margin-top: 28px; }
+.other { margin-top: 20px; }
+.demo { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+.demo h2 { margin-bottom: 12px; font-size: 16px; }
+.demo .button { flex: 1; }

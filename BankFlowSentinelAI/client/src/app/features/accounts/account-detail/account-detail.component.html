@@ -1,0 +1,70 @@
+<div class="page">
+  <a class="back" routerLink="/overview">Back to overview</a>
+
+  @if (account.error(); as message) {
+    <app-load-error [message]="message" (retry)="account.reload()" />
+  } @else if (account.data(); as a) {
+    <div class="stack">
+      <section class="summary panel">
+        <app-guilloche [seed]="a.accountNumber" [detailed]="true" />
+        <div class="identity">
+          <div class="title"><h1>{{ a.type }}</h1><app-status-tag [status]="a.status" /></div>
+          <p class="balance">{{ a.balance | money: a.currency }}</p>
+          <p class="sub">
+            {{ a.accountNumber | accountNumber }}
+            <button type="button" class="link-button" (click)="copy(a.accountNumber)">{{ copied() ? 'Copied' : 'Copy number' }}</button>
+          </p>
+          <p class="sub">Opened {{ a.createdAtUtc | date: 'MMMM d, y' }}</p>
+        </div>
+        <div class="actions">
+          @if (a.status === 'Active') {
+            <a class="button" routerLink="/send" [queryParams]="{ from: a.id }">Send money</a>
+            <button type="button" class="button quiet" [disabled]="busy()" (click)="change('freeze')">Freeze account</button>
+          }
+          @if (a.status === 'Frozen' && !a.frozenByBank) {
+            <button type="button" class="button" [disabled]="busy()" (click)="change('activate')">Unfreeze account</button>
+          }
+          @if (a.status !== 'Closed' && !a.frozenByBank) {
+            <button type="button" class="button danger" [disabled]="busy()" (click)="closeDialog.showModal()">Close account</button>
+          }
+        </div>
+      </section>
+
+      @if (actionError(); as message) { <p class="notice bad" role="alert">{{ message }}</p> }
+      @if (a.status === 'Frozen') {
+        <p class="notice wait">
+          {{ a.frozenByBank
+            ? 'The bank froze this account after a security review. Money cannot move in or out until bank staff unfreeze it.'
+            : 'You froze this account. Money cannot move in or out until you unfreeze it.' }}
+        </p>
+      }
+
+      <section class="panel" aria-labelledby="statement-title">
+        <div class="panel-head"><h2 id="statement-title">Transactions</h2></div>
+        @if (transactions.error(); as message) {
+          <app-load-error [message]="message" (retry)="transactions.reload()" />
+        } @else if (transactions.data(); as list) {
+          @if (list.items.length) {
+            <app-transaction-table [transactions]="list.items" />
+            <app-pager [page]="list.page" [pageSize]="list.pageSize" [totalCount]="list.totalCount" (pageChange)="goTo($event)" />
+          } @else {
+            <p class="empty">Money you send and receive will appear here.</p>
+          }
+        } @else {
+          <p class="loading">Loading transactions…</p>
+        }
+      </section>
+    </div>
+  } @else {
+    <p class="loading">Loading account…</p>
+  }
+</div>
+
+<dialog #closeDialog aria-labelledby="close-title">
+  <h2 id="close-title">Close this account?</h2>
+  <p>A closed account cannot be reopened. Its balance must be zero first. You will still see its transactions.</p>
+  <div class="button-row">
+    <button type="button" class="button danger" (click)="change('close')">Close account</button>
+    <button type="button" class="button quiet" (click)="closeDialog.close()">Keep account</button>
+  </div>
+</dialog>

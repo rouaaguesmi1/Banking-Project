@@ -11,10 +11,7 @@ public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
         builder.ToTable("Customers");
 
         builder.HasKey(c => c.Id);
-
-        builder.Property(c => c.Id)
-            .HasConversion(id => id.Value, value => new CustomerId(value))
-            .ValueGeneratedNever();
+        builder.Property(c => c.Id).ValueGeneratedNever();
 
         builder.Property(c => c.FullName)
             .IsRequired()

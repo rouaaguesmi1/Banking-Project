@@ -10,13 +10,13 @@ namespace BankFlow.UnitTests.Application.Accounts;
 public class GetAccountBalanceUseCaseTests
 {
     [Fact]
-    public async Task ExecuteAsync_WithExistingAccount_ReturnsBalance()
+    public async Task ExecuteAsync_WithOwnAccount_ReturnsBalance()
     {
         var accountRepository = new FakeAccountRepository();
         var account = Account.Open(CustomerId.New(), "USD", 250m);
         await accountRepository.AddAsync(account);
 
-        var useCase = new GetAccountBalanceUseCase(accountRepository);
+        var useCase = new GetAccountBalanceUseCase(accountRepository, FakeCurrentUser.Customer(account.OwnerId));
 
         var result = await useCase.ExecuteAsync(new GetAccountBalanceRequest(account.Id.Value));
 
@@ -27,10 +27,23 @@ public class GetAccountBalanceUseCaseTests
     [Fact]
     public async Task ExecuteAsync_WithUnknownAccount_ThrowsNotFoundException()
     {
-        var accountRepository = new FakeAccountRepository();
-        var useCase = new GetAccountBalanceUseCase(accountRepository);
+        var useCase = new GetAccountBalanceUseCase(
+            new FakeAccountRepository(), FakeCurrentUser.Customer(CustomerId.New()));
 
         await Assert.ThrowsAsync<NotFoundException>(() =>
             useCase.ExecuteAsync(new GetAccountBalanceRequest(Guid.NewGuid())));
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_WithSomeoneElsesAccount_LooksLikeItDoesNotExist()
+    {
+        var accountRepository = new FakeAccountRepository();
+        var account = Account.Open(CustomerId.New(), "USD", 250m);
+        await accountRepository.AddAsync(account);
+
+        var useCase = new GetAccountBalanceUseCase(accountRepository, FakeCurrentUser.Customer(CustomerId.New()));
+
+        await Assert.ThrowsAsync<NotFoundException>(() =>
+            useCase.ExecuteAsync(new GetAccountBalanceRequest(account.Id.Value)));
     }
 }

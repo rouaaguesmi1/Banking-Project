@@ -1,0 +1,30 @@
+<a class="skip" href="#main" (click)="$event.preventDefault(); main.focus()">Skip to content</a>
+
+<header class="on-green">
+  <div class="bar">
+    <a class="brand" routerLink="/">
+      <img src="favicon.svg" alt="" width="32" height="32" />
+      BankFlow Sentinel
+    </a>
+    <nav aria-label="Main">
+      @for (link of links(); track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="active" ariaCurrentWhenActive="page">{{ link.label }}</a>
+      }
+    </nav>
+    <div class="who">
+      <span class="name">
+        {{ auth.user()?.displayName }}
+        @if (auth.user()?.role === 'Analyst') { <small>Fraud analyst</small> }
+      </span>
+      <button type="button" (click)="auth.signOut()">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main #main id="main" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer>
+  <p>BankFlow Sentinel is an educational project, not a bank. All people, accounts and money here are simulated.</p>
+</footer>

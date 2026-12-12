@@ -9,19 +9,13 @@ public class AccountConfiguration : IEntityTypeConfiguration<Account>
 {
     public void Configure(EntityTypeBuilder<Account> builder)
     {
-        builder.ToTable("Accounts");
+        builder.ToTable("Accounts", table =>
+            table.HasCheckConstraint("CK_Accounts_BalanceNotNegative", "[BalanceAmount] >= 0"));
 
         builder.HasKey(a => a.Id);
+        builder.Property(a => a.Id).ValueGeneratedNever();
 
-        builder.Property(a => a.Id)
-            .HasConversion(id => id.Value, value => new AccountId(value))
-            .ValueGeneratedNever();
-
-        builder.Property(a => a.OwnerId)
-            .HasConversion(id => id.Value, value => new CustomerId(value))
-            .IsRequired();
-
-        builder.HasIndex(a => a.OwnerId);
+        builder.HasOne<Customer>().WithMany().HasForeignKey(a => a.OwnerId).OnDelete(DeleteBehavior.Restrict);
 
         builder.Property(a => a.AccountNumber)
             .IsRequired()
@@ -29,25 +23,22 @@ public class AccountConfiguration : IEntityTypeConfiguration<Account>
 
         builder.HasIndex(a => a.AccountNumber).IsUnique();
 
-        builder.ComplexProperty(a => a.Balance, money =>
-        {
-            money.Property(m => m.Amount)
-                .HasColumnName("BalanceAmount")
-                .HasPrecision(18, 2)
-                .IsRequired();
-
-            money.Property(m => m.Currency)
-                .HasColumnName("BalanceCurrency")
-                .HasMaxLength(3)
-                .IsRequired();
-        });
+        builder.ComplexProperty(a => a.Balance, money => money.ConfigureMoney("Balance"));
 
         builder.Property(a => a.Status)
             .HasConversion<string>()
             .HasMaxLength(20)
             .IsRequired();
 
+        builder.Property(a => a.Type)
+            .HasConversion<string>()
+            .HasMaxLength(20)
+            .IsRequired();
+
         builder.Property(a => a.CreatedAtUtc)
             .IsRequired();
+
+        // Two transfers racing on one balance: the second to commit fails instead of overwriting the first.
+        builder.Property<byte[]>("RowVersion").IsRowVersion();
     }
 }

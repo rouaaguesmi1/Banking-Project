@@ -1,0 +1,49 @@
+<div class="page">
+  <div class="page-head">
+    <h1>Payments you made</h1>
+    <a class="button" routerLink="/send">Send money</a>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="segmented" role="group" aria-label="Filter by status">
+        @for (f of filters; track f.label) {
+          <button type="button" [attr.aria-pressed]="f === filter()" (click)="choose(f)">{{ f.label }}</button>
+        }
+      </div>
+    </div>
+
+    @if (payments.error(); as message) {
+      <app-load-error [message]="message" (retry)="payments.reload()" />
+    } @else if (payments.data(); as page) {
+      @if (page.items.length) {
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Payments">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Date</th><th scope="col">Reference</th><th scope="col">To</th>
+                <th scope="col">Status</th><th scope="col" class="number">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of page.items; track p.id) {
+                <tr>
+                  <td style="white-space: nowrap">{{ p.createdAtUtc | date: 'MMM d, y' }}</td>
+                  <td><strong>{{ p.reference }}</strong>@if (p.statusReason) { <span class="sub">{{ p.statusReason }}</span> }</td>
+                  <td style="white-space: nowrap">{{ p.destinationAccountNumber | accountNumber }}</td>
+                  <td><app-status-tag [status]="p.status" /></td>
+                  <td class="number"><strong>{{ p.amount | money: p.currency }}</strong></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <app-pager [page]="page.page" [pageSize]="page.pageSize" [totalCount]="page.totalCount" (pageChange)="goTo($event)" />
+      } @else {
+        <p class="empty">{{ filter().status ? 'No payments with this status.' : 'Payments you send will appear here.' }}</p>
+      }
+    } @else {
+      <p class="loading">Loading payments…</p>
+    }
+  </section>
+</div>

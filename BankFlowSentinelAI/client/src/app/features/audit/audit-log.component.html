@@ -1,0 +1,45 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Audit log</h1>
+      <p>Every sign-in, account change, payment and decision. Entries cannot be edited or deleted.</p>
+    </div>
+  </div>
+
+  <section class="panel">
+    <form class="panel-head" role="search" (ngSubmit)="apply()">
+      <div class="field">
+        <label class="visually-hidden" for="search">Search the audit log</label>
+        <input id="search" name="search" type="search" placeholder="Email, account number or ID" [(ngModel)]="typed" />
+      </div>
+      <button type="submit" class="button quiet">Search</button>
+    </form>
+
+    @if (entries.error(); as message) {
+      <app-load-error [message]="message" (retry)="entries.reload()" />
+    } @else if (entries.data(); as page) {
+      @if (page.items.length) {
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Audit entries">
+          <table>
+            <thead><tr><th scope="col">Time</th><th scope="col">Who</th><th scope="col">What happened</th><th scope="col">Details</th></tr></thead>
+            <tbody>
+              @for (e of page.items; track e.id) {
+                <tr>
+                  <td class="time">{{ e.occurredAtUtc | date: 'MMM d, y, h:mm:ss a' }}</td>
+                  <td>{{ e.actor }}</td>
+                  <td class="what">{{ label(e.action) }}</td>
+                  <td>{{ e.details }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <app-pager [page]="page.page" [pageSize]="page.pageSize" [totalCount]="page.totalCount" (pageChange)="goTo($event)" />
+      } @else {
+        <p class="empty">{{ search() ? 'Nothing matches “' + search() + '”. Try an email or account number.' : 'Nothing recorded yet.' }}</p>
+      }
+    } @else {
+      <p class="loading">Loading entries…</p>
+    }
+  </section>
+</div>

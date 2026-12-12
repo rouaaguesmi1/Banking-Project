@@ -1,0 +1,143 @@
+<div class="page narrow">
+  @if (accounts.error(); as message) {
+    <app-load-error [message]="message" (retry)="accounts.reload()" />
+  } @else if (!accounts.data()) {
+    <p class="loading">Loading accounts…</p>
+  } @else if (!active().length) {
+    <div class="panel empty">
+      <strong>You need an active account first</strong>
+      Open one, or unfreeze an existing account, to send money.
+      <div><a class="button" routerLink="/accounts/open">Open an account</a></div>
+    </div>
+  } @else {
+    @switch (step()) {
+      @case ('details') {
+        <div class="page-head"><h1>Send money</h1></div>
+        <form class="form" [formGroup]="form" (ngSubmit)="review()" novalidate>
+          <div class="field">
+            <label for="source">From</label>
+            <select id="source" formControlName="sourceId">
+              @for (a of active(); track a.id) {
+                <option [value]="a.id">{{ a.type }}, {{ a.accountNumber | accountNumber }} ({{ a.balance | money: a.currency }})</option>
+              }
+            </select>
+          </div>
+
+          <fieldset>
+            <legend>To</legend>
+            <div class="choices two">
+              <label class="choice"><input type="radio" formControlName="kind" value="someone" /><span>Someone else</span></label>
+              <label class="choice"><input type="radio" formControlName="kind" value="own" /><span>My own account</span></label>
+            </div>
+          </fieldset>
+
+          @if (value().kind === 'own') {
+            <fieldset aria-describedby="recipient-error">
+              <legend class="visually-hidden">Which of your accounts</legend>
+              <div class="choices flush">
+                @for (a of ownTargets(); track a.id) {
+                  <label class="choice">
+                    <input type="radio" formControlName="ownId" [value]="a.id" />
+                    <app-guilloche [seed]="a.accountNumber" />
+                    <span><strong>{{ a.type }}</strong><span class="sub">{{ a.accountNumber | accountNumber }}</span></span>
+                    <span class="end">{{ a.balance | money: a.currency }}</span>
+                  </label>
+                } @empty {
+                  <p class="notice">You have no other active {{ source()?.currency }} account. <a routerLink="/accounts/open">Open an account</a></p>
+                }
+              </div>
+            </fieldset>
+          } @else {
+            <div class="field">
+              <label for="number">Account number</label>
+              <input id="number" formControlName="number" placeholder="BF 123 456 789" autocomplete="off" spellcheck="false" maxlength="20"
+                [attr.aria-invalid]="!!recipientError()" aria-describedby="recipient-error recipient-found" />
+              <div id="recipient-found" aria-live="polite">
+                @if (lookup().state === 'searching') { <span class="hint">Checking…</span> }
+                @if (recipient(); as r) {
+                  <div class="found">
+                    <app-guilloche [seed]="r.accountNumber" />
+                    <span><strong>{{ r.name }}</strong><span class="sub">Check this is who you mean to pay</span></span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+          @if (recipientError(); as message) { <p class="field-error tight" id="recipient-error" role="alert">{{ message }}</p> }
+
+          <div class="field">
+            <label for="amount">Amount ({{ source()?.currency }})</label>
+            <input id="amount" class="amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" formControlName="amount"
+              [attr.aria-invalid]="!!amountError()" aria-describedby="amount-error" />
+            @if (amountError(); as message) { <span class="field-error" id="amount-error">{{ message }}</span> }
+          </div>
+
+          <div class="field">
+            <label for="reference">Reference (optional)</label>
+            <input id="reference" formControlName="reference" maxlength="140" autocomplete="off" aria-describedby="reference-hint" />
+            <span class="hint" id="reference-hint">The recipient sees this on their statement.</span>
+          </div>
+
+          <div><button type="submit" class="button">Review payment</button></div>
+        </form>
+      }
+
+      @case ('review') {
+        @if (draft(); as d) {
+        <div class="page-head"><h1>Check and send</h1></div>
+        @if (error(); as message) { <p class="notice bad spaced" role="alert">{{ message }}</p> }
+        <section class="slip panel">
+          <div class="slip-top">
+            <app-guilloche [seed]="d.recipient.accountNumber" />
+            <p class="big">{{ d.amount | money: d.source.currency }}</p>
+            <p>to <strong>{{ d.recipient.name }}</strong></p>
+          </div>
+          <dl class="facts">
+            <div><dt>To account</dt><dd>{{ d.recipient.accountNumber | accountNumber }}</dd></div>
+            <div><dt>From</dt><dd>{{ d.source.type }}, {{ d.source.accountNumber | accountNumber }}</dd></div>
+            <div><dt>Reference</dt><dd>{{ d.reference || 'Transfer' }}</dd></div>
+            <div><dt>Balance after</dt><dd>{{ d.source.balance - d.amount | money: d.source.currency }}</dd></div>
+          </dl>
+        </section>
+        <div class="button-row">
+          <button type="button" class="button" [disabled]="busy()" (click)="send()">
+            {{ busy() ? 'Sending…' : 'Send ' + (d.amount | money: d.source.currency) }}
+          </button>
+          <button type="button" class="button quiet" [disabled]="busy()" (click)="step.set('details')">Change details</button>
+        </div>
+        }
+      }
+
+      @case ('done') {
+        @if (result(); as p) {
+          <div class="page-head">
+            <div role="status">
+              <h1>{{ p.status === 'Completed' ? 'Money sent' : 'We are checking this payment' }}</h1>
+              @if (p.status === 'Completed') {
+                <p>{{ p.amount | money: p.currency }} has arrived with {{ draft()?.recipient?.name }}.</p>
+              } @else {
+                <p>It looks different from your usual payments, so a member of our team will review it. The money stays in your account until then.</p>
+              }
+            </div>
+          </div>
+          <section class="slip panel">
+            <div class="slip-top">
+              <app-guilloche [seed]="p.destinationAccountNumber" />
+              <p class="big">{{ p.amount | money: p.currency }}</p>
+              <p>to <strong>{{ p.destinationAccountNumber | accountNumber }}</strong></p>
+            </div>
+            <dl class="facts">
+              <div><dt>From</dt><dd>{{ p.sourceAccountNumber | accountNumber }}</dd></div>
+              <div><dt>Reference</dt><dd>{{ p.reference }}</dd></div>
+              <div><dt>Payment ID</dt><dd>{{ p.id }}</dd></div>
+            </dl>
+          </section>
+          <div class="button-row">
+            <button type="button" class="button" (click)="startOver()">Send another payment</button>
+            <a class="button quiet" routerLink="/payments">See all payments</a>
+          </div>
+        }
+      }
+    }
+  }
+</div>

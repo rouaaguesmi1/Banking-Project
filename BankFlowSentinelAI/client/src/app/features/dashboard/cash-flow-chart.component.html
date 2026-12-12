@@ -1,0 +1,57 @@
+<div class="panel-head">
+  <h2 [id]="titleId()">Money in and out</h2>
+  <div class="controls">
+    @if (currencies().length > 1) {
+      <div class="segmented" role="group" aria-label="Currency">
+        @for (c of currencies(); track c) {
+          <button type="button" [attr.aria-pressed]="c === currency()" (click)="currency.set(c)">{{ c }}</button>
+        }
+      </div>
+    }
+    <button type="button" class="link-button" (click)="asTable.set(!asTable())">{{ asTable() ? 'Show chart' : 'Show table' }}</button>
+  </div>
+</div>
+
+@if (!bars().length) {
+  <p class="empty">Once money moves, each month will show here.</p>
+} @else if (asTable()) {
+  <table>
+    <thead><tr><th scope="col">Month</th><th scope="col" class="number">Money in</th><th scope="col" class="number">Money out</th></tr></thead>
+    <tbody>
+      @for (m of bars(); track m.key) {
+        <tr><td>{{ m.long }}</td><td class="number">{{ m.moneyIn | money: m.currency }}</td><td class="number">{{ m.moneyOut | money: m.currency }}</td></tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <div class="chart">
+    <ul class="legend">
+      <li><i class="in"></i>Money in</li>
+      <li><i class="out"></i>Money out</li>
+      <li class="unit">{{ currency() }}, without transfers between your accounts</li>
+    </ul>
+    <div class="plot" (mouseleave)="active.set(null)">
+      @for (tick of scale().ticks; track tick.at) {
+        <div class="tick" [style.bottom.%]="tick.at"><span>{{ tick.label }}</span></div>
+      }
+      <div class="months">
+        @for (m of bars(); track m.key; let i = $index) {
+          <button type="button" class="month" [class.dim]="active() !== null && active() !== i"
+            [attr.aria-label]="m.long + ': in ' + (m.moneyIn | money: m.currency) + ', out ' + (m.moneyOut | money: m.currency)"
+            (mouseenter)="active.set(i)" (focus)="active.set(i)" (blur)="active.set(null)">
+            <span class="bar in" [style.height.%]="m.inHeight"></span>
+            <span class="bar out" [style.height.%]="m.outHeight"></span>
+            <span class="name">{{ m.short }}</span>
+          </button>
+        }
+      </div>
+      @if (active() !== null && bars()[active()!]; as m) {
+        <div class="tip" [style.left.%]="((active()! + 0.5) / bars().length) * 100" aria-hidden="true">
+          <strong>{{ m.long }}</strong>
+          <span><i class="in"></i>In <b>{{ m.moneyIn | money: m.currency }}</b></span>
+          <span><i class="out"></i>Out <b>{{ m.moneyOut | money: m.currency }}</b></span>
+        </div>
+      }
+    </div>
+  </div>
+}

@@ -1,5 +1,6 @@
 using BankFlow.Application.Abstractions.Accounts;
 using BankFlow.Domain.Accounts;
+using BankFlow.Domain.Customers;
 
 namespace BankFlow.UnitTests.TestDoubles;
 
@@ -23,5 +24,11 @@ public sealed class FakeAccountRepository : IAccountRepository
     {
         var account = _accounts.Values.FirstOrDefault(a => a.AccountNumber == accountNumber);
         return Task.FromResult(account);
+    }
+
+    public Task<IReadOnlyList<Account>> ListByOwnerAsync(CustomerId ownerId, CancellationToken cancellationToken = default)
+    {
+        IReadOnlyList<Account> owned = _accounts.Values.Where(a => a.OwnerId == ownerId).ToList();
+        return Task.FromResult(owned);
     }
 }

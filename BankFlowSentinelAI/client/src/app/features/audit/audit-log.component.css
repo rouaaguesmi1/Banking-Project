@@ -1,0 +1,4 @@
+form { justify-content: flex-start; }
+form .field { flex: 0 1 340px; }
+.time { color: var(--muted); white-space: nowrap; }
+.what { font-weight: 600; white-space: nowrap; }

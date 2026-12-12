@@ -1,5 +1,6 @@
 using BankFlow.Application.Abstractions.Accounts;
 using BankFlow.Domain.Accounts;
+using BankFlow.Domain.Customers;
 using BankFlow.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,5 +28,13 @@ public class AccountRepository : IAccountRepository
     public Task<Account?> GetByAccountNumberAsync(string accountNumber, CancellationToken cancellationToken = default)
     {
         return _dbContext.Accounts.FirstOrDefaultAsync(a => a.AccountNumber == accountNumber, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<Account>> ListByOwnerAsync(CustomerId ownerId, CancellationToken cancellationToken = default)
+    {
+        return await _dbContext.Accounts
+            .Where(a => a.OwnerId == ownerId)
+            .OrderBy(a => a.CreatedAtUtc).ThenBy(a => a.Type).ThenBy(a => a.AccountNumber)
+            .ToListAsync(cancellationToken);
     }
 }

@@ -4,6 +4,6 @@ namespace BankFlow.Domain.Accounts;
 
 public sealed class AccountClosureException : DomainException
 {
-    public AccountClosureException(AccountId accountId, Money remainingBalance)
-        : base($"Account {accountId} cannot be closed with a non-zero balance ({remainingBalance}).") { }
+    public AccountClosureException(Money remainingBalance)
+        : base($"Move the remaining {remainingBalance} out before closing this account.") { }
 }

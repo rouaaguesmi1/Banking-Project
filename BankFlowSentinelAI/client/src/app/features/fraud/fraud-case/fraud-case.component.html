@@ -1,0 +1,119 @@
+<div class="page">
+  <a class="back" routerLink="/review">Back to queue</a>
+
+  @if (case.error(); as message) {
+    <app-load-error [message]="message" (retry)="case.reload()" />
+  } @else if (case.data(); as c) {
+    <div class="page-head">
+      <div>
+        <h1>{{ c.payment.amount | money: c.payment.currency }} from {{ c.customerName }}</h1>
+        <p>Held {{ c.createdAtUtc | date: 'MMMM d, y, h:mm a' }}</p>
+      </div>
+      <app-status-tag [status]="c.status" />
+    </div>
+
+    <div class="columns">
+      <div class="stack">
+        <section class="panel" aria-labelledby="why-title">
+          <div class="panel-head"><h2 id="why-title">Why it was held</h2><app-risk-score [score]="c.score" /></div>
+          <table>
+            <thead><tr><th scope="col">Signal</th><th scope="col" class="number">Points</th></tr></thead>
+            <tbody>
+              @for (s of c.signals; track s.code) { <tr><td>{{ s.description }}</td><td class="number">{{ s.points }}</td></tr> }
+            </tbody>
+          </table>
+        </section>
+
+        <section class="panel" aria-labelledby="ai-title">
+          <div class="panel-head">
+            <h2 id="ai-title">AI explanation</h2>
+            @if (c.status === 'Open') {
+              <button type="button" class="button quiet" [disabled]="busy()" (click)="analyze()">
+                {{ busy() === 'analyze' ? 'Analyzing…' : c.analysis ? 'Analyze again' : 'Explain this alert' }}
+              </button>
+            }
+          </div>
+          <div class="panel-body" aria-live="polite">
+            @if (failure()?.task === 'analyze') { <p class="field-error">{{ failure()!.message }}</p> }
+            @if (c.analysis; as a) {
+              <p class="summary">{{ a.summary }}</p>
+              <p class="suggestion">Suggestion: <strong>{{ suggestions[a.suggestion] }}</strong></p>
+              <p class="hint">
+                {{ a.model ? 'Written by ' + a.model + ', which can be wrong.' : 'The AI model gave no usable answer, so this was written from the signals above.' }}
+                It is advice only. The decision is yours.
+              </p>
+            } @else if (busy() === 'analyze') {
+              <p class="hint">The local model is reading the case. The first run can take a minute.</p>
+            } @else {
+              <p class="hint">A local AI model can summarize what looks unusual. It cannot release or reject payments.</p>
+            }
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="decision-title">
+          <div class="panel-head"><h2 id="decision-title">Decision</h2></div>
+          <div class="panel-body">
+            @if (c.status === 'Open') {
+              <div class="form">
+                @if (failure()?.task === 'decide') { <p class="notice bad" role="alert">{{ failure()!.message }}</p> }
+                <div class="field">
+                  <label for="note">Note</label>
+                  <textarea id="note" maxlength="500" [(ngModel)]="note" [attr.aria-invalid]="noteMissing()" aria-describedby="note-hint"></textarea>
+                  <span id="note-hint" [class]="noteMissing() ? 'field-error' : 'hint'">Explain what you checked. This goes in the audit log.</span>
+                </div>
+                <div class="button-row">
+                  <button type="button" class="button" [disabled]="busy()" (click)="decide('approve')">Approve and send</button>
+                  <button type="button" class="button danger" [disabled]="busy()" (click)="decide('reject')">Reject payment</button>
+                </div>
+              </div>
+            } @else {
+              <p>{{ c.reviewNote }}</p>
+              <p class="hint decided">{{ c.reviewedBy }}, {{ c.reviewedAtUtc | date: 'MMMM d, y, h:mm a' }}</p>
+              @if (c.payment.status === 'Failed') {
+                <p class="notice bad decided">You approved this payment, but it could not be sent. {{ c.payment.statusReason }}</p>
+              }
+            }
+          </div>
+        </section>
+      </div>
+
+      <div class="stack side">
+        <section class="panel" aria-labelledby="payment-title">
+          <div class="panel-head"><h2 id="payment-title">Payment</h2><app-status-tag [status]="c.payment.status" /></div>
+          <dl class="facts panel-body">
+            <div><dt>To</dt><dd>{{ c.payment.destinationAccountNumber | accountNumber }}</dd></div>
+            <div><dt>Reference</dt><dd>{{ c.payment.reference }}</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel" aria-labelledby="customer-title">
+          <div class="panel-head"><h2 id="customer-title">Customer</h2></div>
+          <dl class="facts panel-body">
+            <div><dt>Name</dt><dd>{{ c.customerName }}</dd></div>
+            <div><dt>Email</dt><dd>{{ c.customerEmail }}</dd></div>
+            <div><dt>Joined</dt><dd>{{ c.customerSinceUtc | date: 'MMMM d, y' }}</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel" aria-labelledby="account-title">
+          <div class="panel-head"><h2 id="account-title">Paying account</h2><app-status-tag [status]="c.sourceAccount.status" /></div>
+          <div class="panel-body">
+            <dl class="facts">
+              <div><dt>Number</dt><dd>{{ c.sourceAccount.accountNumber | accountNumber }}</dd></div>
+              <div><dt>Balance</dt><dd>{{ c.sourceAccount.balance | money: c.sourceAccount.currency }}</dd></div>
+            </dl>
+            @if (failure()?.task === 'account') { <p class="field-error" role="alert">{{ failure()!.message }}</p> }
+            @if (c.sourceAccount.status === 'Active') {
+              <button type="button" class="button danger full" [disabled]="busy()" (click)="setFrozen(true)">Freeze account</button>
+              <p class="hint">The customer cannot lift a freeze placed by the bank.</p>
+            } @else if (c.sourceAccount.status === 'Frozen') {
+              <button type="button" class="button quiet full" [disabled]="busy()" (click)="setFrozen(false)">Unfreeze account</button>
+            }
+          </div>
+        </section>
+      </div>
+    </div>
+  } @else {
+    <p class="loading">Loading case…</p>
+  }
+</div>

@@ -1,6 +1,39 @@
-@BankFlow.Api_HostAddress = http://localhost:5254
+@host = http://localhost:5254
+@password = bankflow-demo-1
 
-GET {{BankFlow.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Sign in as the demo customer
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
 
-###
+{ "email": "amelia@bankflow.example", "password": "{{password}}" }
+
+### List accounts
+GET {{host}}/api/accounts
+Authorization: Bearer {{login.response.body.token}}
+
+### Send a payment (fill in an account id and a recipient number)
+POST {{host}}/api/payments
+Authorization: Bearer {{login.response.body.token}}
+Idempotency-Key: {{$guid}}
+Content-Type: application/json
+
+{ "sourceAccountId": "", "destinationAccountNumber": "", "amount": 25.00, "reference": "Lunch" }
+
+### Sign in as the demo analyst
+# @name analyst
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "analyst@bankflow.example", "password": "{{password}}" }
+
+### Ask the assistant (needs a customer token)
+POST {{host}}/api/assistant/questions
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "question": "How do I close an account?" }
+
+### Open fraud alerts
+GET {{host}}/api/fraud/alerts?open=true
+Authorization: Bearer {{analyst.response.body.token}}

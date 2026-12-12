@@ -9,6 +9,10 @@ public class Account : Entity<AccountId>
     public string AccountNumber { get; private set; }
     public Money Balance { get; private set; }
     public AccountStatus Status { get; private set; }
+    public AccountType Type { get; private set; }
+
+    /// <summary>True when the bank, not the customer, froze the account. Only staff can lift it.</summary>
+    public bool FrozenByStaff { get; private set; }
     public DateTime CreatedAtUtc { get; private set; }
 
     // Reserved for EF Core materialization — never call directly.
@@ -18,17 +22,22 @@ public class Account : Entity<AccountId>
         Balance = default;
     }
 
-    private Account(AccountId id, CustomerId ownerId, string accountNumber, Money openingBalance, DateTime createdAtUtc)
+    private Account(AccountId id, CustomerId ownerId, string accountNumber, Money openingBalance, AccountType type, DateTime createdAtUtc)
         : base(id)
     {
         OwnerId = ownerId;
         AccountNumber = accountNumber;
         Balance = openingBalance;
         Status = AccountStatus.Active;
+        Type = type;
         CreatedAtUtc = createdAtUtc;
     }
 
-    public static Account Open(CustomerId ownerId, string currency, decimal openingBalance = 0m)
+    public static Account Open(
+        CustomerId ownerId,
+        string currency,
+        decimal openingBalance = 0m,
+        AccountType type = AccountType.Checking)
     {
         if (openingBalance < 0)
             throw new InvalidMoneyException("Opening balance cannot be negative.");
@@ -36,11 +45,12 @@ public class Account : Entity<AccountId>
         var balance = new Money(openingBalance, currency);
         var accountNumber = GenerateAccountNumber();
 
-        return new Account(AccountId.New(), ownerId, accountNumber, balance, DateTime.UtcNow);
+        return new Account(AccountId.New(), ownerId, accountNumber, balance, type, DateTime.UtcNow);
     }
 
     public void Debit(Money amount)
     {
+        EnsurePositive(amount);
         EnsureActive();
         EnsureSufficientFunds(amount);
         Balance -= amount;
@@ -48,46 +58,66 @@ public class Account : Entity<AccountId>
 
     public void Credit(Money amount)
     {
+        EnsurePositive(amount);
         EnsureActive();
         Balance += amount;
     }
 
-    public void Freeze()
+    public void Freeze(bool byStaff = false)
     {
         EnsureNotClosed();
         Status = AccountStatus.Frozen;
+
+        // A customer re-freezing must never downgrade a freeze the bank placed.
+        FrozenByStaff |= byStaff;
     }
 
-    public void Activate()
+    public void Activate(bool byStaff = false)
     {
         EnsureNotClosed();
+
+        if (FrozenByStaff && !byStaff)
+            throw new AccountFrozenByBankException();
+
         Status = AccountStatus.Active;
+        FrozenByStaff = false;
     }
 
     public void Close()
     {
+        EnsureNotClosed();
+
+        if (FrozenByStaff)
+            throw new AccountFrozenByBankException();
+
         if (Balance.Amount != 0)
-            throw new AccountClosureException(Id, Balance);
+            throw new AccountClosureException(Balance);
 
         Status = AccountStatus.Closed;
+    }
+
+    private static void EnsurePositive(Money amount)
+    {
+        if (amount.Amount <= 0)
+            throw new InvalidMoneyException("Amount must be greater than zero.");
     }
 
     private void EnsureActive()
     {
         if (Status != AccountStatus.Active)
-            throw new AccountNotActiveException(Id, Status);
+            throw new AccountNotActiveException(Status);
     }
 
     private void EnsureNotClosed()
     {
         if (Status == AccountStatus.Closed)
-            throw new AccountNotActiveException(Id, Status);
+            throw new AccountNotActiveException(Status);
     }
 
     private void EnsureSufficientFunds(Money amount)
     {
         if (Balance < amount)
-            throw new InsufficientFundsException(Id, amount, Balance);
+            throw new InsufficientFundsException(amount, Balance);
     }
 
     private static string GenerateAccountNumber()

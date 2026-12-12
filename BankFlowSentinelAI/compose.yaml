@@ -1,0 +1,10 @@
+# Optional: a local dashboard for the API's traces, metrics, and logs. See "See what the API is doing"
+# in the README. Development only: it has no sign-in, so its ports are open to this computer alone.
+services:
+  dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:latest
+    environment:
+      ASPIRE_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"
+    ports:
+      - "127.0.0.1:18888:18888" # web page
+      - "127.0.0.1:4317:18889" # receives telemetry

@@ -1,0 +1,38 @@
+<div class="page narrow">
+  <a class="back" routerLink="/overview">Back to overview</a>
+  <div class="page-head"><h1>Open an account</h1></div>
+
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (error(); as message) { <p class="notice bad" role="alert">{{ message }}</p> }
+
+    <fieldset>
+      <legend>Account type</legend>
+      <div class="choices">
+        @for (type of types; track type.value) {
+          <label class="choice">
+            <input type="radio" formControlName="type" [value]="type.value" />
+            <span><strong>{{ type.value }}</strong><span class="sub">{{ type.note }}</span></span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="currency">Currency</label>
+      <select id="currency" formControlName="currency">
+        @for (c of currencies; track c) { <option [value]="c">{{ c }}</option> }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="opening">Opening deposit</label>
+      <input id="opening" type="number" inputmode="decimal" min="0" max="50000" step="0.01" formControlName="openingBalance"
+        [attr.aria-invalid]="form.controls.openingBalance.invalid" aria-describedby="opening-hint" />
+      <span id="opening-hint" [class]="form.controls.openingBalance.invalid ? 'field-error' : 'hint'">
+        Simulated money, from 0 to 50,000 with up to 2 decimals.
+      </span>
+    </div>
+
+    <div><button type="submit" class="button" [disabled]="busy() || form.invalid">{{ busy() ? 'Opening…' : 'Open account' }}</button></div>
+  </form>
+</div>

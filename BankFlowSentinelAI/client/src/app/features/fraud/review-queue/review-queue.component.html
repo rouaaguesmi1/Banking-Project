@@ -1,0 +1,62 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Review queue</h1>
+      @if (summary.data(); as s) {
+        <p>
+          @if (s.openCount) {
+            {{ s.openCount }} {{ s.openCount === 1 ? 'payment is' : 'payments are' }} waiting for a decision. The oldest has
+            waited since {{ s.oldestOpenUtc | date: 'MMM d, h:mm a' }}.
+          } @else {
+            Nothing is waiting for a decision.
+          }
+        </p>
+      }
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="segmented" role="group" aria-label="Show">
+        <button type="button" [attr.aria-pressed]="open()" (click)="show(true)">Waiting</button>
+        <button type="button" [attr.aria-pressed]="!open()" (click)="show(false)">Decided</button>
+      </div>
+    </div>
+
+    @if (cases.error(); as message) {
+      <app-load-error [message]="message" (retry)="cases.reload()" />
+    } @else if (cases.data(); as page) {
+      @if (page.items.length) {
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Held payments">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Customer</th><th scope="col">Why it was held</th><th scope="col">Risk</th>
+                <th scope="col">{{ open() ? 'Held' : 'Decision' }}</th><th scope="col" class="number">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of page.items; track c.id) {
+                <tr>
+                  <td><a [routerLink]="['/review', c.id]"><strong>{{ c.customerName }}</strong></a><span class="sub">{{ c.payment.reference }}</span></td>
+                  <td>@for (s of c.signals; track s.code) { <span style="display: block">{{ s.description }}</span> }</td>
+                  <td><app-risk-score [score]="c.score" /></td>
+                  <td style="white-space: nowrap">
+                    @if (open()) { {{ c.createdAtUtc | date: 'MMM d, h:mm a' }} }
+                    @else { <app-status-tag [status]="c.status" /><span class="sub">{{ c.reviewedAtUtc | date: 'MMM d, h:mm a' }}</span> }
+                  </td>
+                  <td class="number"><strong>{{ c.payment.amount | money: c.payment.currency }}</strong></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <app-pager [page]="page.page" [pageSize]="page.pageSize" [totalCount]="page.totalCount" (pageChange)="goTo($event)" />
+      } @else {
+        <p class="empty">{{ open() ? 'The queue is clear. New held payments will appear here.' : 'Decisions you make will appear here.' }}</p>
+      }
+    } @else {
+      <p class="loading">Loading payments…</p>
+    }
+  </section>
+</div>

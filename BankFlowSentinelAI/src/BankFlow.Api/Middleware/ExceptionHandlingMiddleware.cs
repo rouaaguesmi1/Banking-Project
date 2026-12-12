@@ -23,10 +23,25 @@ public class ExceptionHandlingMiddleware
         {
             await _next(context);
         }
+        catch (Exception) when (context.RequestAborted.IsCancellationRequested)
+        {
+            // The client went away, so nobody is waiting and nothing is broken. Any exception type can
+            // mean this: SqlClient reports a cancelled query as a SqlException. 499 only labels the log.
+            if (!context.Response.HasStarted)
+                context.Response.StatusCode = StatusCodes.Status499ClientClosedRequest;
+        }
         catch (ValidationException ex)
         {
             await WriteProblemAsync(context, HttpStatusCode.BadRequest, "Validation failed",
                 ex.Errors.Select(e => e.ErrorMessage));
+        }
+        catch (AuthenticationFailedException ex)
+        {
+            await WriteProblemAsync(context, HttpStatusCode.Unauthorized, "Sign-in failed", new[] { ex.Message });
+        }
+        catch (AccessDeniedException ex)
+        {
+            await WriteProblemAsync(context, HttpStatusCode.Forbidden, "Not allowed", new[] { ex.Message });
         }
         catch (NotFoundException ex)
         {
@@ -53,7 +68,7 @@ public class ExceptionHandlingMiddleware
         context.Response.ContentType = "application/problem+json";
         context.Response.StatusCode = (int)statusCode;
 
-        var problem = new { title, status = (int)statusCode, errors };
+        var problem = new { title, status = (int)statusCode, errors, traceId = RequestLoggingMiddleware.TraceIdOf(context) };
 
         await context.Response.WriteAsync(JsonSerializer.Serialize(problem));
     }

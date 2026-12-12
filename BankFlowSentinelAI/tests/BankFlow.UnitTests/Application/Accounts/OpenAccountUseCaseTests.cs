@@ -18,7 +18,7 @@ public class OpenAccountUseCaseTests
         await customerRepository.AddAsync(customer);
 
         var useCase = new OpenAccountUseCase(
-            customerRepository, accountRepository, unitOfWork, new OpenAccountRequestValidator());
+            customerRepository, accountRepository, new FakeLedgerRepository(), new FakeAuditLog(), unitOfWork, new OpenAccountRequestValidator());
 
         return (useCase, customer, unitOfWork);
     }

@@ -4,6 +4,6 @@ namespace BankFlow.Domain.Accounts;
 
 public sealed class AccountNotActiveException : DomainException
 {
-    public AccountNotActiveException(AccountId accountId, AccountStatus currentStatus)
-        : base($"Account {accountId} is not active (current status: {currentStatus}).") { }
+    public AccountNotActiveException(AccountStatus currentStatus)
+        : base($"This account is {currentStatus.ToString().ToLowerInvariant()} and cannot be used for this operation.") { }
 }

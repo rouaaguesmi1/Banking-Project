@@ -63,5 +63,6 @@ public readonly record struct Money
             throw new CurrencyMismatchException(left.Currency, right.Currency);
     }
 
-    public override string ToString() => $"{Amount:0.00} {Currency}";
+    // Invariant, so messages read the same whatever culture the server runs under.
+    public override string ToString() => FormattableString.Invariant($"{Amount:N2} {Currency}");
 }
