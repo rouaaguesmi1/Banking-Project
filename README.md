@@ -3,7 +3,7 @@
 An educational banking platform demonstrating Clean Architecture, reliable payment
 workflows, and controlled AI integration in ASP.NET Core and Angular.
 
-> ⚠️ **Simulated data only.** No real financial institutions, accounts, or transactions
+> **Simulated data only.** No real financial institutions, accounts, or transactions
 > are involved. This project exists to demonstrate software engineering practices.
 
 ## What it does
